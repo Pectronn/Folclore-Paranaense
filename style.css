@@ -1,0 +1,233 @@
+/* Configurações Globais e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Container Principal do Jogo */
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background 1s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Cenários baseados em Gradientes CSS */
+.bg-menu { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+.bg-gritador { background: linear-gradient(to bottom, #030305 0%, #0c0e17 100%); }
+.bg-gralha { background: linear-gradient(to bottom, #4ca1af 0%, #c4e0e5 100%); }
+.bg-monge { background: linear-gradient(to bottom, #e1eec3 0%, #f05053 100%); }
+
+/* Filtro cinematográfico de fundo */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+/* Telas do Jogo - Alinhamento Vertical Perfeito (Coluna Única) */
+.screen {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column; /* Tudo empilhado verticalmente */
+    justify-content: center; /* Centralizado verticalmente na página */
+    align-items: center;    /* Centralizado horizontalmente na página */
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Título Centralizado */
+.game-title {
+    color: #fff;
+    font-size: 3rem;
+    margin-bottom: 25px;
+    text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Caixa de Diálogo Centralizada no Meio da Tela */
+.dialogue-box {
+    width: 90%;
+    max-width: 800px; /* Conforme especificado */
+    background: rgba(15, 23, 42, 0.90);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 40px;
+    min-height: 180px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centraliza itens internos */
+}
+
+/* Nome de quem fala - Centralizado Horizontalmente acima da caixa */
+.speaker-name {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%); /* Centralização real baseada na própria largura */
+    background: #e11d48;
+    color: #fff;
+    padding: 6px 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Texto Centralizado da Narrativa */
+.text-display {
+    color: #f8fafc;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-align: center; /* Texto interno centralizado */
+    white-space: pre-wrap;
+    width: 100%;
+}
+
+/* Título de Destaque para os Finais */
+.final-title {
+    color: #ffd700;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 100%;
+}
+
+/* Container de Escolhas - Sempre abaixo da Caixa de Texto */
+.choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 90%;
+    max-width: 450px;
+    margin-top: 25px; /* Separação harmônica abaixo da box */
+    align-items: center;
+    justify-content: center;
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões de Escolha */
+.btn-choice {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border: none;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.btn-choice:hover {
+    background: #e11d48;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(225, 29, 72, 0.4);
+}
+
+/* Modificador para o botão final */
+.btn-choice.btn-final {
+    background: #10b981;
+    color: white;
+}
+.btn-choice.btn-final:hover {
+    background: #059669;
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* Texto de ajuda (Rodapé) */
+.space-prompt {
+    margin-top: 20px; /* Posicionado perfeitamente abaixo no fluxo */
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    text-align: center;
+    animation: pulse 1.5s infinite alternate;
+    white-space: nowrap;
+}
+
+@keyframes pulse {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Controle de Exibição */
+.hidden {
+    display: none !important;
+}
+
+/* Responsividade Adaptável para Celulares */
+@media (max-width: 600px) {
+    .game-title {
+        font-size: 2.1rem;
+        margin-bottom: 15px;
+    }
+    .dialogue-box {
+        padding: 35px 20px 30px 20px;
+        min-height: 200px;
+    }
+    .text-display {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    .final-title {
+        font-size: 1.4rem;
+    }
+    .btn-choice {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    .choices-container {
+        margin-top: 15px;
+    }
+}

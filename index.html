@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lendas do Paraná - Visual Novel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container" class="bg-menu">
+        <div class="overlay"></div>
+
+        <div id="menu-screen" class="screen active">
+            <h1 class="game-title">Lendas do Paraná</h1>
+            <div class="dialogue-box">
+                <p id="menu-text" class="text-display"></p>
+            </div>
+            <div id="menu-choices" class="choices-container hidden">
+                <button class="btn-choice" onclick="selectStory('gritador')">O Gritador</button>
+                <button class="btn-choice" onclick="selectStory('gralha')">A Gralha Azul</button>
+                <button class="btn-choice" onclick="selectStory('monge')">Monge João Maria</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="dialogue-box">
+                <div id="speaker-name" class="speaker-name">Narrador</div>
+                <p id="dialogue-text" class="text-display"></p>
+            </div>
+
+            <div id="game-choices" class="choices-container hidden"></div>
+
+            <div id="space-prompt" class="space-prompt">Pressione ESPAÇO para continuar</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
